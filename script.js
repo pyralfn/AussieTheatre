@@ -40,7 +40,7 @@ function addStream(name = null, atIndex = null) {
         layout: "video",
         autoplay: true, 
         muted: globalSettings.defaultAudio === 'muted',
-        parent: ["localhost", "127.0.0.1", window.location.hostname]
+        parent: ["pyralfn.github.io"]
     });
 
     twitchPlayer.addEventListener(Twitch.Embed.VIDEO_READY, () => {
@@ -172,5 +172,6 @@ async function performImport() {
 function muteAll() {
     streams.forEach(s => { try { s.player.getPlayer().setMuted(true); } catch (e) {} });
 }
+
 
 window.onload = () => { addStream("aussieantics"); };
