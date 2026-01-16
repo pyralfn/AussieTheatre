@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AussieTheatre</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="menu-btns-container">
+        <button id="settings-toggle-btn" onclick="switchTab('settings')">⚙️ Settings</button>
+        <button id="export-toggle-btn" onclick="switchTab('share')">💾 Share</button>
+        <button id="toggle-panel-btn" onclick="togglePanel()">☰ Menu</button>
+    </div>
+
+    <div id="controls" class="hidden">
+        
+        <div id="manageTab" class="tab-content active">
+            <h3 style="margin:0 0 10px 0; font-size: 16px; color: #efeff1;">Manage Streams</h3>
+            <input type="text" id="channelInput" placeholder="Twitch Username...">
+            <button class="action-btn" onclick="addStream()">Add POV</button>
+            <button class="action-btn mute-btn" onclick="muteAll()">🔇 Mute All</button>
+            <div id="stream-list"></div>
+        </div>
+
+        <div id="shareTab" class="tab-content">
+            <h3 style="margin:0 0 10px 0; font-size: 16px; color: #efeff1;">Import / Export</h3>
+            <textarea id="shareTextarea" placeholder="Aussieantics,Clix..."></textarea>
+            <button id="copyBtn" class="action-btn" onclick="copyToClipboard()">📋 Copy to Clipboard</button>
+            <button class="action-btn import-btn" onclick="performImport()">📥 Import List</button>
+            <button class="action-btn" style="background:#3f3f46" onclick="switchTab('manage')">⬅ Back</button>
+        </div>
+
+        <div id="settingsTab" class="tab-content">
+            <h3 style="margin:0 0 10px 0; font-size: 16px; color: #efeff1;">Global Settings</h3>
+            <label class="setting-label">Default Audio State</label>
+            <select onchange="updateDefaultAudio(this.value)">
+                <option value="muted">Default Muted</option>
+                <option value="unmuted">Default Unmuted</option>
+                <option value="unmute-exclusive">Unmuted (Mute Others)</option>
+            </select>
+            <label class="setting-label">Force All Quality</label>
+            <select onchange="applyQualityToAll(this.value)">
+                <option value="" disabled selected>Change all active...</option>
+                <option value="chunked">Source</option>
+                <option value="720p60">720p</option>
+                <option value="480p30">480p</option>
+                <option value="160p30">160p</option>
+            </select>
+            <button class="action-btn" style="background:#3f3f46; margin-top:10px;" onclick="switchTab('manage')">⬅ Back</button>
+        </div>
+    </div>
+
+    <div id="stream-container"></div>
+
+    <script src="https://embed.twitch.tv/embed/v1.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

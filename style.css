@@ -1,0 +1,80 @@
+body, html {
+    margin: 0; padding: 0;
+    width: 100%; height: 100%;
+    background: #0e0e10;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+#controls {
+    position: fixed;
+    top: 70px; right: 20px;
+    width: 280px;
+    background: rgba(24, 24, 27, 0.98);
+    backdrop-filter: blur(10px);
+    border: 1px solid #303032;
+    border-radius: 10px;
+    z-index: 2000;
+    padding: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+#controls.hidden { transform: translateX(320px); opacity: 0; pointer-events: none; }
+
+.menu-btns-container {
+    position: fixed; top: 20px; right: 20px;
+    display: flex; gap: 8px; z-index: 2001;
+}
+
+#toggle-panel-btn, #export-toggle-btn, #settings-toggle-btn {
+    background: #9147ff; color: white; border: none; border-radius: 5px;
+    padding: 8px 15px; cursor: pointer; font-weight: bold; display: flex; align-items: center; gap: 5px;
+}
+
+#export-toggle-btn { background: #3f3f46; display: none; }
+#settings-toggle-btn { background: #53535f; display: none; }
+
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+#stream-container { position: absolute; top: 0; bottom: 0; left: 0; right: 0; background: black; }
+
+.stream-wrapper {
+    position: absolute; background: black;
+    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.stream-wrapper.hidden-stream { display: none !important; }
+
+#stream-list {
+    margin-top: 15px; border-top: 1px solid #3f3f46;
+    padding-top: 10px; max-height: 350px; overflow-y: auto;
+}
+
+.stream-item {
+    display: flex; align-items: center; background: #1f1f23;
+    margin-bottom: 5px; padding: 8px; border-radius: 4px; cursor: grab;
+}
+
+.stream-item span { font-size: 14px; color: #efeff1; flex-grow: 1; margin-left: 10px; pointer-events: none; }
+.drag-handle { color: #4b4b4b; margin-right: 5px; cursor: grab; }
+
+input, textarea, select {
+    width: 100%; box-sizing: border-box; background: #000;
+    border: 1px solid #3f3f46; color: white; padding: 8px;
+    border-radius: 4px; margin-bottom: 12px;
+}
+
+.action-btn {
+    width: 100%; background: #9147ff; color: white; border: none;
+    padding: 8px; border-radius: 4px; cursor: pointer; font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.action-btn.success { background: #00c853 !important; }
+.mute-btn { background: #eb0400 !important; }
+.import-btn { background: #00a8fc !important; }
+
+.btn-icon { background: transparent; border: none; color: #adadb8; cursor: pointer; font-size: 16px; padding: 2px 5px; }
+.btn-icon:hover { color: white; }
